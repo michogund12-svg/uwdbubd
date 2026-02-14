@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        font-family: Arial, sans-serif;
+        text-align: center;
+        color: white;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .container {
+        position: relative;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 2;
+    }
+
+    h1 {
+        font-size: 3em;
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: 1.2em;
+        margin-bottom: 40px;
+    }
+
+    button {
+        font-size: 1.2em;
+        padding: 15px 30px;
+        margin: 10px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    #yesBtn {
+        background-color: white;
+        color: #ff4b6e;
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background-color: #ff4b6e;
+        color: white;
+        position: absolute;
+    }
+
+    #videoContainer {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: none;
+        background: black;
+        z-index: 5;
+    }
+
+    #bgVideo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .love-note {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: white;
+        text-align: center;
+        background: rgba(0, 0, 0, 0.5);
+        padding: 30px;
+        border-radius: 20px;
+        font-size: 1.5em;
+        max-width: 80%;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainContent">
+    <h1>Hey Beautiful ❤️</h1>
+    <p>
+        You make my days brighter, my heart happier,<br>
+        and my life way more magical.<br><br>
+        So I have one important question...
+    </p>
+
+    <h1>Will you be my Valentine?</h1>
+
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">No 😢</button>
+</div>
+
+<div id="videoContainer">
+    <video id="bgVideo" autoplay loop>
+        <source src="raindance.mp4" type="video/mp4">
+    </video>
+
+    <div class="love-note">
+        Be ready for 3PM 💌<br><br>
+        Dress smart casual.<br>
+        Look as beautiful as ever (like you always do).<br><br>
+        I love you so much ❤️
+    </div>
+</div>
+
+<script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const videoContainer = document.getElementById("videoContainer");
+    const mainContent = document.getElementById("mainContent");
+    const video = document.getElementById("bgVideo");
+
+    yesBtn.addEventListener("click", function() {
+        mainContent.style.display = "none";
+        videoContainer.style.display = "block";
+        video.play();
+    });
+
+    noBtn.addEventListener("mouseover", function() {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+</script>
+
+</body>
+</html>
